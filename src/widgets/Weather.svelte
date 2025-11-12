@@ -1,4 +1,6 @@
 <script lang="ts">
+    let { currentWeatherData, hourlyWeatherData } = $props();
+    
     interface TimePeriod {
         startHour: number;
         endHour: number;
@@ -25,25 +27,20 @@
     let laterPeriod = $derived(
         timePeriodList.find(
             (period) =>
-                ((currentHour + 5) % 24 >= period.startHour && (currentHour + 5) % 24 + 5 <= period.endHour) ||
+                ((currentHour + 5) % 24 >= period.startHour && (currentHour + 5) % 24 <= period.endHour) ||
                 (period.startHour > period.endHour &&
                     ((currentHour + 5) % 24 >= period.startHour || (currentHour + 5) % 24 <= period.endHour))
         )?.label || "Day"
     );
 
-    let { currentWeatherData, hourlyWeatherData} = $props();
-
     let currentTime = currentWeatherData.time?.getHours();
+    
+    let laterTimeIndex = hourlyWeatherData.time.find((timeData: Date) => timeData.getHours() === (currentTime + 5) % 24);
+    // let hourlyTempArray = {...hourlyWeatherData.temperature_2m};
+    let laterTemperature = hourlyWeatherData.temperature_2m[hourlyWeatherData.time.indexOf(laterTimeIndex)];
 
-    let hourlyWeatherState = $state(hourlyWeatherData);
-    
-    let laterTimeIndex = $derived(hourlyWeatherData.time.find((timeData: Date) => timeData.getHours() === (currentTime + 5) % 24));
-    let laterTemperature = $derived(hourlyWeatherData.temperature_2m[3]);
-    
-    
 
 </script>
-
 <style>
     .weather {
         display: grid;

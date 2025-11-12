@@ -1,8 +1,8 @@
 import { fetchWeatherApi } from 'openmeteo';
-import type { PageServerLoad } from './$types';
+import type { Load } from '@sveltejs/kit';
 
 
-export const load: PageServerLoad = async () => {
+export const load: Load = async () => {
 	const apiParams = {
 		"latitude": -6.1712,
 		"longitude": 106.7837,
@@ -45,8 +45,7 @@ export const load: PageServerLoad = async () => {
 				precipitation_probability: hourly.variables(1)!.valuesArray(),
 				relative_humidity_2m: hourly.variables(2)!.valuesArray(),
 			},
-		} 
-		
+		}
 	};
 
 	// 'weatherData' now contains a simple structure with arrays with datetime and weather data
